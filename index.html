@@ -3,43 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a1306">
+<meta name="theme-color" content="#28282D">
 <title>Адвент-календарь · Красный Крест</title>
 <link rel="preload" as="image" href="assets/tree.webp">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lobster.woff2" crossorigin>
+<link rel="icon" type="image/png" href="assets/logo-512.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin>
 <style>
-  @font-face { font-family:"Lobster"; src:url("assets/fonts/lobster.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
-  :root { --red:#c8102e; --cream:#fff6e5; --ink:#3b2a1d; --tw:max(min(100vw, calc((100svh - 240px) / 1.2016)), min(100vw, 340px)); }
+  @font-face { font-family:"Montserrat"; src:url("assets/fonts/montserrat.woff2") format("woff2"); font-weight:400 800; font-style:normal; font-display:swap; }
+  :root { --red:#E1081A; --fiesta:#DE443A; --butter:#C68F65; --gray:#DEDDD8; --ink:#28282D; --tw:max(min(100vw, calc((100svh - 246px) / 1.2016)), min(100vw, 340px)); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; }
   body {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     color:var(--ink);
     min-height:100vh; min-height:100svh;
     display:flex; flex-direction:column; align-items:center;
-    background:#1b0d05 url("assets/bg-m.webp") center/cover no-repeat fixed;
+    background:#28282D url("assets/bg-m.webp") center/cover no-repeat fixed;
     overflow-x:hidden;
   }
   @media (orientation:landscape) { body { background-image:url("assets/bg-d.webp"); } }
   body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
     background:
-      linear-gradient(to bottom, rgba(18,7,0,.62) 0, rgba(18,7,0,.25) 26%, transparent 42%),
+      linear-gradient(to bottom, rgba(40,40,45,.78) 0, rgba(40,40,45,.34) 28%, transparent 46%),
       radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%); }
   canvas#snow { position:fixed; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; }
 
-  header { position:relative; z-index:2; text-align:center; padding:calc(14px + env(safe-area-inset-top)) 12px 0; color:#fff3dc; text-shadow:0 2px 10px rgba(0,0,0,.7); }
-  .kicker { display:flex; align-items:center; justify-content:center; gap:10px; }
-  .kicker .line { width:clamp(28px,12vw,70px); height:1px; background:linear-gradient(90deg, transparent, #f1cf86); }
-  .kicker .line:last-child { transform:scaleX(-1); }
-  .kicker .rc { width:22px; height:22px; flex:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
-  h1 { margin:2px 0 0; font-weight:400; line-height:1.02; }
-  h1 .a { display:block; font:italic 400 clamp(14px,3.6vw,20px) Georgia, serif; letter-spacing:.28em; text-transform:uppercase; color:#f6dba0; padding-left:.28em; }
-  h1 .b { display:block; font-family:"Lobster", "Marck Script", cursive; font-size:clamp(34px,10.5vw,60px); color:#fff; letter-spacing:.01em;
-    text-shadow: 0 2px 0 #c8102e, 0 3px 0 #8f0b21, 0 6px 16px rgba(0,0,0,.65); }
-  .sub { letter-spacing:.02em; }
-  .sub { margin:4px 0 0; font-size:clamp(13px,2vw,17px); opacity:.92; }
-  .stats { display:inline-block; margin-top:10px; padding:5px 14px; font-size:14px; background:rgba(20,8,0,.55); border:1px solid rgba(255,220,160,.35); border-radius:20px; text-shadow:none; backdrop-filter:blur(3px); }
-  .stats b { color:#ffcf6b; }
+  header { position:relative; z-index:2; text-align:center; padding:calc(14px + env(safe-area-inset-top)) 12px 0; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.55); }
+  .top { display:flex; align-items:center; justify-content:center; gap:10px; }
+  .mark { width:36px; height:36px; flex:none; border-radius:50%; background:#fff; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+  .eyebrow { margin:0; font-weight:600; font-size:clamp(11px,2.8vw,14px); letter-spacing:.42em; text-transform:uppercase; color:var(--gray); margin-right:-.42em; }
+  h1 { margin:6px 0 0; font-weight:800; font-size:clamp(20px,6.6vw,52px); line-height:1.05; letter-spacing:.02em; text-transform:uppercase; }
+  h1::after { content:""; display:block; width:56px; height:4px; margin:8px auto 0; background:var(--red); border-radius:2px; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px 8px; justify-content:center; align-items:center; margin-top:8px; }
+  .stats { padding:6px 14px; font-size:13px; font-weight:500; background:rgba(40,40,45,.78); border:1px solid rgba(222,221,216,.28); border-radius:20px; text-shadow:none; backdrop-filter:blur(3px); }
+  .stats b { color:var(--butter); font-weight:700; }
+  .about { font-size:13px; font-weight:600; padding:6px 16px; background:var(--red); color:#fff; border-radius:20px; text-shadow:none; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  .about:focus-visible { outline:3px solid #fff; outline-offset:2px; }
 
   main { position:relative; z-index:3; flex:1; width:100%; display:flex; align-items:center; justify-content:center; padding:6px 0 10px; }
   #stage { position:relative; width:var(--tw); aspect-ratio:759 / 912; }
@@ -52,57 +51,55 @@
 
   .ball {
     position:absolute; width:9.0%; aspect-ratio:1; margin:calc(9.0% / -2) 0 0 calc(9.0% / -2);
-    border:0; padding:0; border-radius:50%; cursor:pointer; color:#fff; display:block;
-    background: radial-gradient(circle at 50% 52%, #ffffff 0, #f4efe8 52%, #c9c0b3 100%);
-    box-shadow: inset -.3em -.45em .8em rgba(0,0,0,.26), inset .12em .18em .4em rgba(255,255,255,.7), 0 .35em .7em rgba(0,0,0,.5);
+    border:0; padding:0; border-radius:50%; cursor:pointer; color:#fff; display:block; background:#fff;
+    box-shadow:0 .3em .65em rgba(0,0,0,.5);
     transition:transform .18s, filter .2s;
   }
-  .ball .cross { position:absolute; inset:8%; background:linear-gradient(150deg,#ea2b46 0,#c8102e 55%,#8d0b20 100%);
-    clip-path:polygon(31% 0,69% 0,69% 31%,100% 31%,100% 69%,69% 69%,69% 100%,31% 100%,31% 69%,0 69%,0 31%,31% 31%); }
+  .ball .cross { position:absolute; inset:9%; background:var(--red);
+    clip-path:polygon(32.5% 0,67.5% 0,67.5% 32.5%,100% 32.5%,100% 67.5%,67.5% 67.5%,67.5% 100%,32.5% 100%,32.5% 67.5%,0 67.5%,0 32.5%,32.5% 32.5%); }
   .ball .n { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2;
-    font:700 calc(var(--tw) * .03) system-ui, -apple-system, "Segoe UI", Arial, sans-serif; letter-spacing:-.02em; text-shadow:0 1px 1px rgba(0,0,0,.55); pointer-events:none; }
-  .ball .gloss { position:absolute; inset:0; border-radius:50%; z-index:3; pointer-events:none;
-    background: radial-gradient(circle at 30% 23%, rgba(255,255,255,.95) 0 4%, rgba(255,255,255,.35) 10%, transparent 22%), radial-gradient(circle at 72% 84%, rgba(255,255,255,.18) 0, transparent 28%); }
-  .ball::before { content:""; position:absolute; top:-9%; left:50%; width:26%; height:13%; transform:translateX(-50%); border-radius:2px 2px 1px 1px; background:linear-gradient(90deg,#8a6a20,#f6dd8a 45%,#8a6a20); box-shadow:0 1px 2px rgba(0,0,0,.5); }
-  .ball::after { content:""; position:absolute; top:-17%; left:50%; width:14%; height:10%; transform:translateX(-50%); border:2px solid #d9b85a; border-bottom:0; border-radius:50% 50% 0 0; }
+    font:700 calc(var(--tw) * .03) "Montserrat", system-ui, sans-serif; letter-spacing:-.02em; pointer-events:none; }
+  .ball::before { content:""; position:absolute; top:-9%; left:50%; width:26%; height:13%; transform:translateX(-50%); border-radius:2px 2px 1px 1px; background:var(--butter); }
+  .ball::after { content:""; position:absolute; top:-17%; left:50%; width:14%; height:10%; transform:translateX(-50%); border:2px solid var(--butter); border-bottom:0; border-radius:50% 50% 0 0; }
   .ball:hover, .ball:focus-visible { transform:scale(1.12); outline:none; z-index:2; }
-  .ball:focus-visible { box-shadow:0 0 0 3px #fff, 0 .35em .7em rgba(0,0,0,.5); }
+  .ball:focus-visible { box-shadow:0 0 0 3px var(--red), 0 .35em .7em rgba(0,0,0,.5); }
   .ball.locked { cursor:not-allowed; filter:grayscale(.9) brightness(.55); }
   .ball.locked:hover { transform:none; }
   .ball.today { animation:glow 1.6s ease-in-out infinite; }
-  @keyframes glow { 0%,100%{ box-shadow: inset -.3em -.45em .8em rgba(0,0,0,.26), 0 .35em .7em rgba(0,0,0,.5), 0 0 0 rgba(255,225,130,0);} 50%{ box-shadow: inset -.3em -.45em .8em rgba(0,0,0,.26), 0 .35em .7em rgba(0,0,0,.5), 0 0 1.4em .5em rgba(255,225,130,.95);} }
+  @keyframes glow { 0%,100%{ box-shadow:0 .3em .65em rgba(0,0,0,.5), 0 0 0 rgba(255,255,255,0);} 50%{ box-shadow:0 .3em .65em rgba(0,0,0,.5), 0 0 1.3em .45em rgba(255,255,255,.9);} }
   .ball.opened { filter:brightness(.8) saturate(.85); }
 
-  .overlay { position:fixed; inset:0; background:rgba(20,8,0,.68); display:none; align-items:center; justify-content:center; z-index:20; padding:14px; backdrop-filter:blur(2px); }
+  .overlay { position:fixed; inset:0; background:rgba(40,40,45,.74); display:none; align-items:center; justify-content:center; z-index:20; padding:14px; backdrop-filter:blur(2px); }
   .overlay.show { display:flex; }
-  .card { background:var(--cream); width:min(520px,100%); max-height:92vh; max-height:92svh; overflow:auto; border-radius:16px; padding:26px 26px 20px;
-    border:4px solid var(--red); box-shadow:0 20px 50px rgba(0,0,0,.55); position:relative; animation:pop .25s ease-out; }
+  .card { background:#fff; width:min(520px,100%); max-height:92vh; max-height:92svh; overflow:auto; border-radius:16px; padding:26px 26px 20px;
+    border:0; border-top:6px solid var(--red); box-shadow:0 20px 50px rgba(0,0,0,.55); position:relative; animation:pop .25s ease-out; }
   @keyframes pop { from{ transform:scale(.85); opacity:0; } to{ transform:scale(1); opacity:1; } }
   .card .day { display:inline-block; background:var(--red); color:#fff; border-radius:20px; padding:2px 14px; font-weight:bold; font-size:14px; }
-  .card h2 { margin:10px 0 8px; font-size:22px; color:var(--red); }
+  .card h2 { margin:10px 0 8px; font-size:22px; font-weight:800; color:var(--red); }
   .card p { line-height:1.5; margin:8px 0; font-size:16px; }
-  .quiz { margin-top:14px; padding:12px 14px; background:#fff; border:2px solid #cfe3d4; border-radius:10px; }
+  .quiz { margin-top:14px; padding:12px 14px; background:#fff; border:2px solid var(--gray); border-radius:10px; }
   .quiz .q { margin:0 0 8px; font-size:15px; }
   .quiz .opts { display:flex; flex-direction:column; gap:6px; }
-  .quiz .opt { text-align:left; background:#f1ead8; color:var(--ink); border:2px solid transparent; }
+  .quiz .opt { text-align:left; background:var(--gray); color:var(--ink); border:2px solid transparent; }
   .quiz .opt:hover:not(:disabled) { border-color:var(--red); }
   .quiz .opt.right { background:#2e9e5b; color:#fff; opacity:1; }
-  .quiz .opt.wrong { background:#c8102e; color:#fff; opacity:1; }
+  .quiz .opt.wrong { background:var(--red); color:#fff; opacity:1; }
   .quiz .opt:disabled { cursor:default; opacity:.75; }
   .quiz .res { margin:8px 0 0; font-size:14px; min-height:1em; }
-  .task { margin-top:14px; padding:12px 14px; background:#fff; border:2px dashed #d99; border-radius:10px; }
+  .task { margin-top:14px; padding:12px 14px; background:#fff; border:2px dashed var(--butter); border-radius:10px; }
   .task b { color:var(--red); }
   .task label { display:flex; gap:8px; align-items:center; margin-top:8px; cursor:pointer; font-size:15px; }
   .nav { display:flex; justify-content:space-between; margin-top:16px; gap:8px; }
   button { font:inherit; background:var(--red); color:#fff; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; }
-  .card button.ghost { background:#e8d7b5; color:var(--ink); }
+  .card button.ghost { background:var(--gray); color:var(--ink); }
   .card button:disabled { opacity:.35; cursor:default; }
+  .about-card ul { margin:8px 0; padding-left:20px; line-height:1.55; font-size:16px; }
+  .about-card li { margin:6px 0; }
+  .about-card .nav { justify-content:flex-end; }
   .close { position:absolute; top:8px; right:12px; background:none !important; color:var(--ink) !important; font-size:26px; padding:0 6px; }
   #music { position:fixed; right:calc(12px + env(safe-area-inset-right)); bottom:calc(16px + env(safe-area-inset-bottom)); z-index:25; width:46px; height:46px; padding:0; border:0; border-radius:50%; display:grid; place-items:center;
-    background:radial-gradient(circle at 32% 26%, #ff6b7e 0, #c8102e 48%, #6d0818 100%);
-    box-shadow: inset -3px -5px 9px rgba(0,0,0,.35), inset 2px 3px 5px rgba(255,255,255,.28), 0 4px 10px rgba(0,0,0,.55); }
-  #music::before { content:""; position:absolute; top:-6px; left:50%; width:14px; height:7px; transform:translateX(-50%); border-radius:2px 2px 1px 1px; background:linear-gradient(90deg,#8a6a20,#f6dd8a 45%,#8a6a20); }
-  #music::after { content:""; position:absolute; top:-12px; left:50%; width:8px; height:7px; transform:translateX(-50%); border:2px solid #d9b85a; border-bottom:0; border-radius:50% 50% 0 0; }
+    background:var(--red);
+    box-shadow: 0 4px 10px rgba(0,0,0,.55); }
   #music svg { width:22px; height:22px; display:block; overflow:visible; }
   #music .shape { stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none; }
   #music .dot { fill:#fff; stroke:none; }
@@ -113,10 +110,10 @@
   #music[aria-pressed="true"] { animation:ring 2.4s ease-out infinite; }
   #music:focus-visible { outline:3px solid #fff; outline-offset:3px; }
   @keyframes ring {
-    0%   { box-shadow: inset -3px -5px 9px rgba(0,0,0,.35), inset 2px 3px 5px rgba(255,255,255,.28), 0 4px 10px rgba(0,0,0,.55), 0 0 0 0 rgba(255,215,120,.75); }
-    100% { box-shadow: inset -3px -5px 9px rgba(0,0,0,.35), inset 2px 3px 5px rgba(255,255,255,.28), 0 4px 10px rgba(0,0,0,.55), 0 0 0 16px rgba(255,215,120,0); }
+    0%   { box-shadow: 0 4px 10px rgba(0,0,0,.55), 0 0 0 0 rgba(222,221,216,.75); }
+    100% { box-shadow: 0 4px 10px rgba(0,0,0,.55), 0 0 0 16px rgba(222,221,216,0); }
   }
-  footer { position:relative; z-index:3; font-size:12px; padding:0 calc(68px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 12px; text-align:center; color:#fff3dc; opacity:.75; text-shadow:0 1px 4px rgba(0,0,0,.8); }
+  footer { position:relative; z-index:3; font-size:12px; padding:0 calc(68px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 12px; text-align:center; color:var(--gray); opacity:.75; text-shadow:0 1px 4px rgba(0,0,0,.8); }
   #toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:#3b2a1d; color:#fff; padding:10px 18px; border-radius:20px; z-index:30; display:none; font-size:14px; max-width:90vw; text-align:center; }
   @media (prefers-reduced-motion:reduce) { .bulb, .ball.today, #music { animation:none !important; } .card { animation:none; } }
 </style>
@@ -134,14 +131,15 @@
 </button>
 
 <header>
-  <div class="kicker" aria-hidden="true">
-    <span class="line"></span>
-    <svg class="rc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#fff"/><path fill="#c8102e" d="M9.2 4.5h5.6v4.7h4.7v5.6h-4.7v4.7H9.2v-4.7H4.5V9.2h4.7z"/></svg>
-    <span class="line"></span>
+  <div class="top">
+    <img class="mark" src="assets/logo.webp" width="36" height="36" alt="" decoding="async">
+    <p class="eyebrow">Новогодний</p>
   </div>
-  <h1><span class="a">Новогодний</span><span class="b">Адвент-календарь</span></h1>
-  <p class="sub">31 день · факты о Красном Кресте · мини-квиз и доброе дело</p>
-  <div class="stats">Открыто: <b id="sOpen">0</b> из 31 · Верных ответов: <b id="sQuiz">0</b> · Добрых дел: <b id="sDone">0</b></div>
+  <h1>Адвент-календарь</h1>
+  <div class="bar">
+    <div class="stats">Открыто: <b id="sOpen">0</b> из 31 · Верных ответов: <b id="sQuiz">0</b> · Добрых дел: <b id="sDone">0</b></div>
+    <button class="about" id="aboutBtn" type="button" aria-haspopup="dialog">О календаре</button>
+  </div>
 </header>
 
 <main>
@@ -173,6 +171,19 @@
       <button class="ghost" id="prev">← Предыдущий</button>
       <button class="ghost" id="next">Следующий →</button>
     </div>
+  </div>
+</div>
+<div class="overlay" id="about">
+  <div class="card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="close" id="aboutClose" aria-label="Закрыть">×</button>
+    <h2 id="aboutTitle">О календаре</h2>
+    <p>Новогодний адвент-календарь: на ёлке 31 шарик, по одному на каждый день декабря.</p>
+    <ul>
+      <li>Шарик с номером дня открывается в этот день, начиная с 1 декабря. Пропущенные дни можно открыть позже.</li>
+      <li>Внутри каждого шарика: факт о Красном Кресте, мини-квиз из одного вопроса и «доброе дело дня».</li>
+      <li>Прогресс (открытые шарики, ответы и добрые дела) сохраняется в вашем браузере.</li>
+    </ul>
+    <div class="nav"><button id="aboutOk">Понятно</button></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -289,7 +300,7 @@ BALLS.forEach(([x, y], i) => {
   const day = i + 1;
   const b = document.createElement("button");
   b.type = "button"; b.className = "ball"; b.dataset.day = day;
-  b.innerHTML = '<span class="cross"></span><span class="n"></span><span class="gloss"></span>';
+  b.innerHTML = '<span class="cross"></span><span class="n"></span>';
   b.style.left = x + "%"; b.style.top = y + "%";
   b.setAttribute("aria-label", "День " + day);
   b.onclick = () => openDay(day);
@@ -365,7 +376,14 @@ function openDay(d) {
 const closeCard = () => $("overlay").classList.remove("show");
 $("close").onclick = closeCard;
 $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeCard(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
+const aboutEl = $("about");
+const openAbout = () => { aboutEl.classList.add("show"); $("aboutClose").focus(); };
+const closeAbout = () => { if (!aboutEl.classList.contains("show")) return; aboutEl.classList.remove("show"); $("aboutBtn").focus(); };
+$("aboutBtn").addEventListener("click", openAbout);
+$("aboutClose").addEventListener("click", closeAbout);
+$("aboutOk").addEventListener("click", closeAbout);
+aboutEl.addEventListener("click", e => { if (e.target === aboutEl) closeAbout(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCard(); closeAbout(); } });
 $("prev").onclick = () => openDay(cur - 1);
 $("next").onclick = () => openDay(cur + 1);
 $("cDone").onchange = e => {
