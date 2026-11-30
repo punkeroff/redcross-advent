@@ -164,11 +164,13 @@
   .p-w::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 2px rgba(122,36,24,.55); border-radius:6px; }
 
   .feed { flex:1; min-height:80px; overflow-y:auto; overscroll-behavior:contain; padding:2px 12px 14px; display:flex; flex-direction:column; gap:9px; scrollbar-width:thin; }
+  .feed-col { display:flex; flex-direction:column; flex:1; min-height:0; }
+  .feed-title { display:none; margin:0; padding:0 12px 7px; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(222,221,216,.5); flex:none; }
   .feed::-webkit-scrollbar, .leaders::-webkit-scrollbar { width:6px; }
   .feed::-webkit-scrollbar-thumb, .leaders::-webkit-scrollbar-thumb { background:rgba(222,221,216,.28); border-radius:3px; }
   .feed .empty, .leaders .empty { margin:0; padding:18px 6px; font-size:13px; line-height:1.45; color:rgba(222,221,216,.6); text-align:center; }
 
-  .wcard { position:relative; border-radius:12px; padding:11px 13px 9px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,.34); animation:pop .22s ease-out; }
+  .wcard { position:relative; flex:none; border-radius:12px; padding:11px 13px 9px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,.34); animation:pop .22s ease-out; }
   .wcard .wc-text { margin:0 0 8px; font-size:14px; line-height:1.42; overflow-wrap:anywhere; }
   .wcard .wc-meta { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11px; font-weight:600; }
   .wcard .wc-meta .who { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -189,7 +191,7 @@
 
   .lead-note { margin:0; padding:0 12px 9px; font-size:11px; line-height:1.4; color:rgba(222,221,216,.6); flex:none; }
   .leaders { list-style:none; margin:0; padding:0 12px 10px; display:flex; flex-direction:column; gap:5px; overflow-y:auto; overscroll-behavior:contain; flex:1; min-height:0; scrollbar-width:thin; }
-  .leaders li { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:7px 10px; background:rgba(255,255,255,.06); border-radius:9px; font-size:13px; }
+  .leaders li { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:7px 10px; background:rgba(255,255,255,.06); border-radius:9px; font-size:13px; flex:none; }
   .leaders li.me { background:rgba(225,8,26,.3); box-shadow:inset 0 0 0 1px rgba(225,8,26,.65); }
   .leaders .pos { font-weight:800; font-size:12px; color:var(--butter); text-align:center; }
   .leaders .who { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -205,6 +207,16 @@
       background:rgba(40,40,45,.82); border:1px solid rgba(222,221,216,.2); border-radius:14px; overflow:hidden;
       -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 12px 34px rgba(0,0,0,.35); }
     .wall-close, #wallOpen, .scrim { display:none !important; }
+  }
+  @media (min-width:1200px) {
+    .wall { width:700px; height:clamp(430px, calc(100svh - 230px), 660px); }
+    #paneWish { display:grid; grid-template-columns:minmax(300px,336px) 1fr; align-items:stretch; }
+    #paneWish .wform { padding:2px 18px 14px 14px; border-right:1px solid rgba(222,221,216,.16); min-height:0; overflow-y:auto; scrollbar-width:thin; }
+    #paneWish .wform textarea { min-height:108px; }
+    #paneWish .wform .note { display:block; }
+    #paneWish .feed-col { min-width:0; }
+    #paneWish .feed-title { display:block; padding-left:18px; padding-top:2px; }
+    #paneWish .feed { padding:0 14px 16px 18px; }
   }
   @media (min-width:1040px) and (max-height:780px) { .wform .note { display:none; } .wform textarea { min-height:44px; } .wform { gap:6px; } }
   @media (max-width:1039px) {
@@ -268,7 +280,10 @@
       <button class="send" type="submit" id="wSend">Отправить</button>
       <p class="note">Пожелание увидят все, кто откроет страницу.</p>
     </form>
-    <div class="feed" id="feed"></div>
+    <div class="feed-col">
+      <p class="feed-title">Что уже написали коллеги</p>
+      <div class="feed" id="feed"></div>
+    </div>
   </div>
 
   <div class="pane hidden" id="paneLead" role="tabpanel" aria-labelledby="tabLead">
