@@ -151,17 +151,17 @@
 
   .cards { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
   .cards button { padding:0; border:2px solid transparent; border-radius:9px; background:none; box-shadow:none; }
-  .cards button.on { border-color:var(--red); }
+  .cards button.on { border-color:#fff; box-shadow:0 0 0 2px rgba(225,8,26,.9); }
   .cards .prev { display:block; aspect-ratio:4/5; border-radius:6px; position:relative; overflow:hidden; }
-  .p-c { background:#fff; border-top:3px solid var(--red); }
-  .p-k { background:#fff; box-shadow:inset 0 0 0 2px var(--red); }
-  .p-g { background:#1e1e23; box-shadow:inset 0 5px 0 -2px rgba(198,143,101,.9); }
-  .p-s { background:#DEDDD8; }
-  .p-w { background:#C68F65; }
-  .p-c::after, .p-k::after { content:""; position:absolute; inset:30% 32% 42%; background:var(--red); clip-path:var(--cross); }
-  .p-g::after { content:""; position:absolute; inset:22% 30%; background:radial-gradient(circle, var(--butter) 40%, transparent 42%) 0 0/9px 12px repeat, radial-gradient(circle, #fff3a8 40%, transparent 42%) 4px 6px/9px 12px repeat; opacity:.9; }
-  .p-s::after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%, #fff 1.5px, transparent 1.7px) 0 0/11px 11px, radial-gradient(circle at 70% 70%, #fff 1.2px, transparent 1.4px) 0 0/13px 13px; opacity:.9; }
-  .p-w::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 2px rgba(122,36,24,.55); border-radius:6px; }
+  .p-c, .p-k, .p-g, .p-s, .p-w {
+    background-repeat:no-repeat; background-position:center; background-size:cover;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+  }
+  .p-c { background-color:#fff;        background-image:url("assets/cards/classic.svg?v=2"); }
+  .p-k { background-color:var(--red);  background-image:url("assets/cards/corp.svg?v=2"); }
+  .p-g { background-color:#191920;     background-image:url("assets/cards/garland.svg?v=2"); }
+  .p-s { background-color:var(--gray); background-image:url("assets/cards/snow.svg?v=2"); }
+  .p-w { background-color:var(--butter); background-image:url("assets/cards/warm.svg?v=2"); }
 
   .feed { flex:1; min-height:80px; overflow-y:auto; overscroll-behavior:contain; padding:2px 12px 14px; display:flex; flex-direction:column; gap:9px; scrollbar-width:thin; }
   .feed-col { display:flex; flex-direction:column; flex:1; min-height:0; }
@@ -176,20 +176,35 @@
   .wcard .wc-meta .who { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .wcard .wc-meta time { opacity:.7; font-weight:500; white-space:nowrap; flex:none; }
   .wc-cross { position:absolute; top:9px; right:9px; width:13px; height:13px; background:var(--red); opacity:.85; clip-path:var(--cross); pointer-events:none; }
+  /* ===== открытки: снежинки, гирлянды, звёзды ===== */
+  .wcard { isolation:isolate; }
+  .wcard::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background-repeat:repeat; background-size:104px 104px; background-position:center top;
+    background-repeat:repeat; background-position:0 0; }
+
   .wc-classic { background:#fff; color:var(--ink); border-top:4px solid var(--red); }
+  .wc-classic::before { background-image:url("assets/cards/classic-tile.svg?v=2"); }
   .wc-classic .wc-meta { color:#6b6b70; }
-  .wc-corp { background:#fff; color:var(--ink); box-shadow:inset 0 0 0 2px var(--red), 0 6px 16px rgba(0,0,0,.34); }
-  .wc-corp .wc-meta { color:#6b6b70; }
-  .wc-garland { background:#1e1e23; color:#f3f2ee; box-shadow:inset 0 0 0 1px rgba(198,143,101,.4), 0 6px 16px rgba(0,0,0,.34); }
+
+  .wc-corp { background:var(--red); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.45), 0 6px 16px rgba(0,0,0,.34); }
+  .wc-corp::before { background-image:url("assets/cards/corp-tile.svg?v=2"); background-position:center top; }
+  .wc-corp .wc-cross { background:#fff; }
+  .wc-corp .wc-meta { color:rgba(255,255,255,.82); }
+
+  .wc-garland { background:#191920; color:#f3f2ee; box-shadow:inset 0 0 0 1px rgba(198,143,101,.45), 0 6px 16px rgba(0,0,0,.34); }
+  .wc-garland::before { background-image:url("assets/cards/garland-tile.svg?v=2"); background-position:center top; }
   .wc-garland .wc-cross { background:var(--butter); }
   .wc-garland .wc-meta { color:rgba(243,242,238,.7); }
-  .wc-snow { background:#DEDDD8; color:var(--ink); background-image:radial-gradient(circle at 12% 22%, #fff 1.4px, transparent 1.6px), radial-gradient(circle at 76% 68%, #fff 1.4px, transparent 1.6px); background-size:26px 26px; }
+
+  .wc-snow { background:#DEDDD8; color:var(--ink); }
+  .wc-snow::before { background-image:url("assets/cards/snow-tile.svg?v=2"); }
   .wc-snow .wc-meta { color:#5f5f63; }
+
   .wc-warm { background:#C68F65; color:#2a1a10; }
+  .wc-warm::before { background-image:url("assets/cards/warm-tile.svg?v=2"); }
   .wc-warm .wc-cross { background:#7a2418; }
   .wc-warm .wc-meta { color:rgba(42,26,16,.78); }
-
-  .lead-note { margin:0; padding:0 12px 9px; font-size:11px; line-height:1.4; color:rgba(222,221,216,.6); flex:none; }
+.lead-note { margin:0; padding:0 12px 9px; font-size:11px; line-height:1.4; color:rgba(222,221,216,.6); flex:none; }
   .leaders { list-style:none; margin:0; padding:0 12px 10px; display:flex; flex-direction:column; gap:5px; overflow-y:auto; overscroll-behavior:contain; flex:1; min-height:0; scrollbar-width:thin; }
   .leaders li { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:7px 10px; background:rgba(255,255,255,.06); border-radius:9px; font-size:13px; flex:none; }
   .leaders li.me { background:rgba(225,8,26,.3); box-shadow:inset 0 0 0 1px rgba(225,8,26,.65); }
@@ -197,6 +212,7 @@
   .leaders .who { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .leaders .nums { font-size:11px; color:rgba(222,221,216,.75); text-align:right; white-space:nowrap; }
   .leaders .nums b { color:#fff; font-weight:700; }
+  .leaders .nums .tot { color:var(--butter); font-weight:800; }
   .lead-foot { padding:0 12px 12px; display:flex; flex:none; }
   .lead-foot .ghost { background:rgba(255,255,255,.1); color:var(--gray); font-size:13px; width:100%; padding:8px 12px; }
 
@@ -287,7 +303,7 @@
   </div>
 
   <div class="pane hidden" id="paneLead" role="tabpanel" aria-labelledby="tabLead">
-    <p class="lead-note">Счёт = открытые окна + добрые дела + пожелания. Обновляется, когда вы открываете шарики.</p>
+    <p class="lead-note">Счёт = шарики + квиз + добрые дела + пожелания. В строке: шарики · квиз · дела · пожелания → итог.</p>
     <ol class="leaders" id="leaders"></ol>
     <div class="lead-foot"><button class="ghost" type="button" id="joinBtn">Участвовать в рейтинге</button></div>
   </div>
@@ -628,10 +644,10 @@ document.addEventListener("visibilitychange", () => {
 /* ===== лента пожеланий и рейтинг ===== */
 const CARD_LIST = [
   { id:"classic", name:"Классика" },
-  { id:"corp",    name:"Корпоративный" },
+  { id:"corp",    name:"Корпоративная" },
   { id:"garland", name:"Гирлянда" },
-  { id:"snow",    name:"Снег" },
-  { id:"warm",    name:"Тёплый" }
+  { id:"snow",    name:"Снегопад" },
+  { id:"warm",    name:"Тёплая" }
 ];
 const CARD_IDS = CARD_LIST.map(c => c.id);
 const CARD_PREVIEW = { classic:"p-c", corp:"p-k", garland:"p-g", snow:"p-s", warm:"p-w" };
@@ -751,19 +767,43 @@ function buildPicker() {
   });
 }
 
-let syncTimer = null;
-function syncProgress() {
+let syncTimer = null, syncBusy = false;
+function syncProgress(retry) {
   if (!apiOk) return;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => {
+  syncTimer = setTimeout(async () => {
+    if (syncBusy) return;
     const p = getProfile();
-    if (!p || !p.name) return;
-    apiCall("progress", { body: {
-      device: deviceId, name: p.name, surname: p.surname || "",
-      opened: state.opened.length, deeds: state.done.length
-    }}).catch(() => {});
+    if (!p || !p.name) return;          // некуда записать: имя ещё не введено
+    syncBusy = true;
+    try {
+      await apiCall("progress", { body: {
+        device: deviceId, name: p.name, surname: p.surname || "",
+        opened: state.opened.length,
+        deeds: state.done.length,
+        quiz: Object.values(state.quiz).filter(v => v.ok).length
+      }});
+      if ($("tabLead").classList.contains("on")) loadLeaders();
+    } catch (err) {
+      // раньше ошибка глоталась молча — теперь видно в консоли
+      console.warn("[progress] не отправлен:", err.message);
+      if (retry !== true) syncTimer = setTimeout(() => syncProgress(true), 5000);
+    } finally {
+      syncBusy = false;
+    }
   }, 1200);
 }
+
+// имя известно ещё до отправки пожелания — сохраняем, иначе шарики некуда приписать
+["name", "surname"].forEach(field => {
+  const el = $("wform").elements[field];
+  if (!el) return;
+  el.addEventListener("change", () => {
+    const name = $("wform").elements.name.value.trim();
+    const surname = $("wform").elements.surname.value.trim();
+    if (name.length >= 2) { setProfile({ name, surname }); syncProgress(true); }
+  });
+});
 
 const baseRefresh = refresh;
 refresh = function () {
@@ -784,13 +824,12 @@ function renderLeaders(list) {
     li.appendChild(node("span", "pos", String(i + 1)));
     li.appendChild(node("span", "who", [r.name, r.surname].filter(Boolean).join(" ")));
     const nums = node("span", "nums");
-    nums.appendChild(node("b", null, String(r.opened)));
-    nums.appendChild(document.createTextNode(" / "));
-    nums.appendChild(node("b", null, String(r.deeds)));
-    nums.appendChild(document.createTextNode(" / "));
-    nums.appendChild(node("b", null, String(r.wishes)));
-    nums.appendChild(document.createTextNode(" · "));
-    nums.appendChild(node("b", null, String(r.score)));
+    [r.opened, r.quiz, r.deeds, r.wishes].forEach((v, k) => {
+      if (k) nums.appendChild(document.createTextNode(" · "));
+      nums.appendChild(node("b", null, String(v == null ? 0 : v)));
+    });
+    nums.appendChild(document.createTextNode(" → "));
+    nums.appendChild(node("b", "tot", String(r.score == null ? 0 : r.score)));
     li.appendChild(nums);
     box.appendChild(li);
   });

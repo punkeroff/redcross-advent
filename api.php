@@ -23,6 +23,7 @@ const RATE_WISHES  = 3;     // пожеланий с одного IP
 const RATE_WINDOW  = 3600;  // за столько секунд
 const HIDE_AFTER   = 5;     // жалоб до автоматической скрытой публикации
 const ADMIN_TOKEN_DEFAULT = 'CHANGE_ME_PLEASE'; // заглушка: с ней скрытие отключено
+const API_VERSION  = 3;     // 3 = квиз учитывается в рейтинге
 
 function json_out(array $data, int $code = 200): void
 {
@@ -145,8 +146,20 @@ try {
         surname  TEXT NOT NULL DEFAULT '',
         opened   INTEGER NOT NULL DEFAULT 0,
         deeds    INTEGER NOT NULL DEFAULT 0,
+        quiz     INTEGER NOT NULL DEFAULT 0,
         updated  INTEGER NOT NULL
     )");
+    // миграция: в базах, созданных до появления квиза, этой колонки нет
+    $hasQuiz = false;
+    foreach ($pdo->query('PRAGMA table_info(progress)')->fetchAll() as $col) {
+        if (($col['name'] ?? '') === 'quiz') {
+            $hasQuiz = true;
+            break;
+        }
+    }
+    if (!$hasQuiz) {
+        $pdo->exec('ALTER TABLE progress ADD COLUMN quiz INTEGER NOT NULL DEFAULT 0');
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS reports (
         wish_id  INTEGER NOT NULL,
         device   TEXT NOT NULL,
@@ -160,7 +173,13 @@ try {
 
 switch ($action) {
     case 'ping':
-        json_out(['ok' => true, 'cards' => CARDS, 'time' => $now]);
+        json_out([
+            'ok'      => true,
+            'version' => API_VERSION,
+            'features'=> ['wishes', 'progress', 'quiz', 'leaders', 'report', 'hide'],
+            'cards'   => CARDS,
+            'time'    => $now,
+        ]);
 
     case 'wishes':
         $limit = FEED_LIMIT;
@@ -227,6 +246,7 @@ switch ($action) {
         $device  = (string) ($body['device'] ?? '');
         $opened  = max(0, min(MAX_DAYS, (int) ($body['opened'] ?? 0)));
         $deeds   = max(0, min(MAX_DAYS, (int) ($body['deeds'] ?? 0)));
+        $quiz    = max(0, min(MAX_DAYS, (int) ($body['quiz'] ?? 0)));
 
         if (!device_ok($device)) {
             fail('Некорректный идентификатор устройства');
@@ -236,21 +256,22 @@ switch ($action) {
         }
 
         $pdo->prepare(
-            'INSERT INTO progress (device, name, surname, opened, deeds, updated)
-             VALUES (?, ?, ?, ?, ?, ?)
+            'INSERT INTO progress (device, name, surname, opened, deeds, quiz, updated)
+             VALUES (?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT(device) DO UPDATE SET
                 name = excluded.name,
                 surname = excluded.surname,
                 opened = MAX(opened, excluded.opened),
                 deeds  = MAX(deeds,  excluded.deeds),
+                quiz   = MAX(quiz,   excluded.quiz),
                 updated = excluded.updated'
-        )->execute([$device, $name, $surname, $opened, $deeds, $now]);
+        )->execute([$device, $name, $surname, $opened, $deeds, $quiz, $now]);
 
         json_out(['ok' => true]);
 
     case 'leaders':
         $progressRows = $pdo->query(
-            "SELECT name, surname, opened, deeds FROM progress WHERE TRIM(name) <> ''"
+            "SELECT name, surname, opened, deeds, quiz FROM progress WHERE TRIM(name) <> ''"
         )->fetchAll();
         $wishRows = $pdo->query("SELECT name, surname FROM wishes WHERE hidden = 0")->fetchAll();
 
@@ -260,11 +281,14 @@ switch ($action) {
             if (!isset($agg[$key])) {
                 $agg[$key] = [
                     'name' => $r['name'], 'surname' => $r['surname'],
-                    'opened' => 0, 'deeds' => 0, 'wishes' => 0,
+                    'opened' => 0, 'deeds' => 0, 'quiz' => 0, 'wishes' => 0,
                 ];
             }
-            $agg[$key]['opened'] += (int) $r['opened'];
-            $agg[$key]['deeds']  += (int) $r['deeds'];
+            // MAX, а не сумма: одни и те же шарики с телефона и с ноутбука
+            // не должны считаться дважды
+            $agg[$key]['opened'] = max($agg[$key]['opened'], (int) $r['opened']);
+            $agg[$key]['deeds']  = max($agg[$key]['deeds'],  (int) $r['deeds']);
+            $agg[$key]['quiz']   = max($agg[$key]['quiz'],   (int) $r['quiz']);
         }
         foreach ($wishRows as $w) {
             $key = u_lower(trim((string) $w['name'])) . '|' . u_lower(trim((string) $w['surname']));
@@ -277,7 +301,8 @@ switch ($action) {
         foreach ($agg as $row) {
             $row['opened'] = min(MAX_DAYS, $row['opened']);
             $row['deeds']  = min(MAX_DAYS, $row['deeds']);
-            $row['score']  = $row['opened'] + $row['deeds'] + $row['wishes'];
+            $row['quiz']   = min(MAX_DAYS, $row['quiz']);
+            $row['score']  = $row['opened'] + $row['deeds'] + $row['quiz'] + $row['wishes'];
             $out[] = $row;
         }
 
