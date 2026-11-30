@@ -22,6 +22,7 @@
     overflow-x:hidden;
   }
   @media (orientation:landscape) { body { background-image:url("assets/bg-d.webp"); } }
+  @media (max-height:700px) { :root { --tw:max(min(100vw, calc((100svh - 256px) / 1.2016)), min(100vw, 340px)); } }
   body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
     background:
       linear-gradient(to bottom, rgba(40,40,45,.78) 0, rgba(40,40,45,.34) 28%, transparent 46%),
@@ -116,6 +117,108 @@
   footer { position:relative; z-index:3; font-size:12px; padding:0 calc(68px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 12px; text-align:center; color:var(--gray); opacity:.75; text-shadow:0 1px 4px rgba(0,0,0,.8); }
   #toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:#3b2a1d; color:#fff; padding:10px 18px; border-radius:20px; z-index:30; display:none; font-size:14px; max-width:90vw; text-align:center; }
   @media (prefers-reduced-motion:reduce) { .bulb, .ball.today, #music { animation:none !important; } .card { animation:none; } }
+
+  /* ===== панель пожеланий и рейтинг ===== */
+  :root { --cross: polygon(32.5% 0,67.5% 0,67.5% 32.5%,100% 32.5%,100% 67.5%,67.5% 67.5%,67.5% 100%,32.5% 100%,32.5% 67.5%,0 67.5%,0 32.5%,32.5% 32.5%); }
+  .hidden { display:none !important; }
+  .shell { position:relative; z-index:3; flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; }
+  .shell > main { min-width:0; }
+
+  .wall { display:none; flex-direction:column; color:var(--gray); }
+  .wall-top { display:flex; align-items:center; gap:8px; padding:12px 12px 6px; flex:none; }
+  .tabs { display:flex; gap:3px; flex:1; background:rgba(0,0,0,.3); border-radius:20px; padding:3px; }
+  .tab { flex:1; background:none; color:var(--gray); font-size:12.5px; font-weight:600; padding:6px 8px; border-radius:18px; text-shadow:none; }
+  .tab.on { background:var(--red); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  .tab:focus-visible, .wall-close:focus-visible, .cards button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .wall-close { background:rgba(255,255,255,.12); color:var(--gray); font-size:20px; line-height:1; width:32px; height:32px; padding:0; border-radius:50%; flex:none; }
+
+  .pane { display:flex; flex-direction:column; min-height:0; flex:1; }
+  .wform { display:flex; flex-direction:column; gap:7px; padding:2px 12px 10px; margin:0; flex:none; }
+  .wform label { display:flex; flex-direction:column; gap:3px; margin:0; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(222,221,216,.62); }
+  .wform .row2 { display:flex; gap:7px; }
+  .wform .row2 label { flex:1; min-width:0; }
+  .wform input[type=text], .wform textarea {
+    font:inherit; font-size:14px; font-weight:500; letter-spacing:0; text-transform:none; color:#fff;
+    background:rgba(255,255,255,.09); border:1px solid rgba(222,221,216,.24); border-radius:8px; padding:7px 10px; width:100%;
+  }
+  .wform textarea { resize:vertical; min-height:56px; line-height:1.4; }
+  .wform input[type=text]::placeholder, .wform textarea::placeholder { color:rgba(222,221,216,.42); text-transform:none; letter-spacing:0; }
+  .wform input[type=text]:focus-visible, .wform textarea:focus-visible { outline:2px solid var(--red); outline-offset:1px; }
+  .wform .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .wform .send { font-weight:700; font-size:14px; padding:8px 14px; }
+  .wform .send:disabled { opacity:.5; cursor:default; }
+  .wform .note { margin:2px 0 0; font-size:11px; line-height:1.35; color:rgba(222,221,216,.5); text-transform:none; letter-spacing:0; font-weight:400; }
+
+  .cards { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .cards button { padding:0; border:2px solid transparent; border-radius:9px; background:none; box-shadow:none; }
+  .cards button.on { border-color:var(--red); }
+  .cards .prev { display:block; aspect-ratio:4/5; border-radius:6px; position:relative; overflow:hidden; }
+  .p-c { background:#fff; border-top:3px solid var(--red); }
+  .p-k { background:#fff; box-shadow:inset 0 0 0 2px var(--red); }
+  .p-g { background:#1e1e23; box-shadow:inset 0 5px 0 -2px rgba(198,143,101,.9); }
+  .p-s { background:#DEDDD8; }
+  .p-w { background:#C68F65; }
+  .p-c::after, .p-k::after { content:""; position:absolute; inset:30% 32% 42%; background:var(--red); clip-path:var(--cross); }
+  .p-g::after { content:""; position:absolute; inset:22% 30%; background:radial-gradient(circle, var(--butter) 40%, transparent 42%) 0 0/9px 12px repeat, radial-gradient(circle, #fff3a8 40%, transparent 42%) 4px 6px/9px 12px repeat; opacity:.9; }
+  .p-s::after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%, #fff 1.5px, transparent 1.7px) 0 0/11px 11px, radial-gradient(circle at 70% 70%, #fff 1.2px, transparent 1.4px) 0 0/13px 13px; opacity:.9; }
+  .p-w::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 2px rgba(122,36,24,.55); border-radius:6px; }
+
+  .feed { flex:1; min-height:80px; overflow-y:auto; overscroll-behavior:contain; padding:2px 12px 14px; display:flex; flex-direction:column; gap:9px; scrollbar-width:thin; }
+  .feed::-webkit-scrollbar, .leaders::-webkit-scrollbar { width:6px; }
+  .feed::-webkit-scrollbar-thumb, .leaders::-webkit-scrollbar-thumb { background:rgba(222,221,216,.28); border-radius:3px; }
+  .feed .empty, .leaders .empty { margin:0; padding:18px 6px; font-size:13px; line-height:1.45; color:rgba(222,221,216,.6); text-align:center; }
+
+  .wcard { position:relative; border-radius:12px; padding:11px 13px 9px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,.34); animation:pop .22s ease-out; }
+  .wcard .wc-text { margin:0 0 8px; font-size:14px; line-height:1.42; overflow-wrap:anywhere; }
+  .wcard .wc-meta { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11px; font-weight:600; }
+  .wcard .wc-meta .who { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .wcard .wc-meta time { opacity:.7; font-weight:500; white-space:nowrap; flex:none; }
+  .wc-cross { position:absolute; top:9px; right:9px; width:13px; height:13px; background:var(--red); opacity:.85; clip-path:var(--cross); pointer-events:none; }
+  .wc-classic { background:#fff; color:var(--ink); border-top:4px solid var(--red); }
+  .wc-classic .wc-meta { color:#6b6b70; }
+  .wc-corp { background:#fff; color:var(--ink); box-shadow:inset 0 0 0 2px var(--red), 0 6px 16px rgba(0,0,0,.34); }
+  .wc-corp .wc-meta { color:#6b6b70; }
+  .wc-garland { background:#1e1e23; color:#f3f2ee; box-shadow:inset 0 0 0 1px rgba(198,143,101,.4), 0 6px 16px rgba(0,0,0,.34); }
+  .wc-garland .wc-cross { background:var(--butter); }
+  .wc-garland .wc-meta { color:rgba(243,242,238,.7); }
+  .wc-snow { background:#DEDDD8; color:var(--ink); background-image:radial-gradient(circle at 12% 22%, #fff 1.4px, transparent 1.6px), radial-gradient(circle at 76% 68%, #fff 1.4px, transparent 1.6px); background-size:26px 26px; }
+  .wc-snow .wc-meta { color:#5f5f63; }
+  .wc-warm { background:#C68F65; color:#2a1a10; }
+  .wc-warm .wc-cross { background:#7a2418; }
+  .wc-warm .wc-meta { color:rgba(42,26,16,.78); }
+
+  .lead-note { margin:0; padding:0 12px 9px; font-size:11px; line-height:1.4; color:rgba(222,221,216,.6); flex:none; }
+  .leaders { list-style:none; margin:0; padding:0 12px 10px; display:flex; flex-direction:column; gap:5px; overflow-y:auto; overscroll-behavior:contain; flex:1; min-height:0; scrollbar-width:thin; }
+  .leaders li { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:7px 10px; background:rgba(255,255,255,.06); border-radius:9px; font-size:13px; }
+  .leaders li.me { background:rgba(225,8,26,.3); box-shadow:inset 0 0 0 1px rgba(225,8,26,.65); }
+  .leaders .pos { font-weight:800; font-size:12px; color:var(--butter); text-align:center; }
+  .leaders .who { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .leaders .nums { font-size:11px; color:rgba(222,221,216,.75); text-align:right; white-space:nowrap; }
+  .leaders .nums b { color:#fff; font-weight:700; }
+  .lead-foot { padding:0 12px 12px; display:flex; flex:none; }
+  .lead-foot .ghost { background:rgba(255,255,255,.1); color:var(--gray); font-size:13px; width:100%; padding:8px 12px; }
+
+  @media (min-width:1040px) {
+    .shell { justify-content:center; gap:18px; }
+    .shell > main { flex:0 0 auto; width:auto; padding:6px 0 10px; }
+    .wall { display:flex; width:352px; flex:none; align-self:center; height:clamp(320px, calc(100svh - 262px), 620px);
+      background:rgba(40,40,45,.82); border:1px solid rgba(222,221,216,.2); border-radius:14px; overflow:hidden;
+      -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 12px 34px rgba(0,0,0,.35); }
+    .wall-close, #wallOpen, .scrim { display:none !important; }
+  }
+  @media (min-width:1040px) and (max-height:780px) { .wform .note { display:none; } .wform textarea { min-height:44px; } .wform { gap:6px; } }
+  @media (max-width:1039px) {
+    .wall { display:flex; position:fixed; top:0; bottom:0; left:0; z-index:40; width:min(92vw,382px);
+      background:rgba(38,38,43,.985); border-right:1px solid rgba(222,221,216,.18);
+      -webkit-transform:translateX(-102%); transform:translateX(-102%); transition:transform .26s ease;
+      padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+      box-shadow:14px 0 40px rgba(0,0,0,.5); }
+    .wall.show { -webkit-transform:none; transform:none; }
+    .scrim { position:fixed; inset:0; z-index:36; background:rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .26s; }
+    .scrim.show { opacity:1; pointer-events:auto; }
+    body.wall-open { overflow:hidden; }
+  }
+  @media (prefers-reduced-motion:reduce) { .wall, .scrim { transition:none !important; } .wcard { animation:none; } }
 </style>
 </head>
 <body>
@@ -138,9 +241,43 @@
   <h1>Адвент-календарь</h1>
   <div class="bar">
     <div class="stats">Открыто: <b id="sOpen">0</b> из 31 · Верных ответов: <b id="sQuiz">0</b> · Добрых дел: <b id="sDone">0</b></div>
+    <button class="about" id="wallOpen" type="button" aria-controls="wall" aria-expanded="false">Пожелания <b id="wallCount">0</b></button>
     <button class="about" id="aboutBtn" type="button" aria-haspopup="dialog">О календаре</button>
   </div>
 </header>
+
+<div class="shell">
+<aside class="wall" id="wall" aria-label="Пожелания коллег и рейтинг">
+  <div class="wall-top">
+    <div class="tabs" role="tablist" aria-label="Разделы панели">
+      <button class="tab on" type="button" role="tab" id="tabWish" aria-selected="true" aria-controls="paneWish">Пожелания</button>
+      <button class="tab" type="button" role="tab" id="tabLead" aria-selected="false" aria-controls="paneLead">Рейтинг</button>
+    </div>
+    <button class="wall-close" type="button" id="wallClose" aria-label="Закрыть панель">&times;</button>
+  </div>
+
+  <div class="pane" id="paneWish" role="tabpanel" aria-labelledby="tabWish">
+    <form class="wform" id="wform" autocomplete="off">
+      <div class="row2">
+        <label>Имя<input type="text" name="name" maxlength="40" required></label>
+        <label>Фамилия<input type="text" name="surname" maxlength="40" required></label>
+      </div>
+      <label>Пожелание коллегам<textarea name="text" maxlength="300" rows="3" required placeholder="Скажите что-нибудь тёплое"></textarea></label>
+      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cards" id="cardPick" role="group" aria-label="Открытка"></div>
+      <button class="send" type="submit" id="wSend">Отправить</button>
+      <p class="note">Пожелание увидят все, кто откроет страницу.</p>
+    </form>
+    <div class="feed" id="feed"></div>
+  </div>
+
+  <div class="pane hidden" id="paneLead" role="tabpanel" aria-labelledby="tabLead">
+    <p class="lead-note">Счёт = открытые окна + добрые дела + пожелания. Обновляется, когда вы открываете шарики.</p>
+    <ol class="leaders" id="leaders"></ol>
+    <div class="lead-foot"><button class="ghost" type="button" id="joinBtn">Участвовать в рейтинге</button></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
 
 <main>
   <div id="stage" aria-label="Ёлка с шарами">
@@ -149,6 +286,7 @@
     <svg id="garland" viewBox="0 0 759 912" aria-hidden="true"></svg>
   </div>
 </main>
+</div>
 
 <footer>Страница сделана коллегами для коллег и не является официальным ресурсом организации.</footer>
 
@@ -182,6 +320,7 @@
       <li>Шарик с номером дня открывается в этот день, начиная с 1 декабря. Пропущенные дни можно открыть позже.</li>
       <li>Внутри каждого шарика: факт о Красном Кресте, мини-квиз из одного вопроса и «доброе дело дня».</li>
       <li>Прогресс (открытые шарики, ответы и добрые дела) сохраняется в вашем браузере.</li>
+      <li>Слева — лента пожеланий коллег и рейтинг. На телефоне она открывается кнопкой «Пожелания». Имя и фамилию видно всем посетителям.</li>
     </ul>
     <div class="nav"><button id="aboutOk">Понятно</button></div>
   </div>
@@ -469,6 +608,286 @@ document.addEventListener("visibilitychange", () => {
   if (!audio || !musicOn) return;
   if (document.hidden) audio.pause(); else audio.play().catch(() => {});
 });
+
+
+/* ===== лента пожеланий и рейтинг ===== */
+const CARD_LIST = [
+  { id:"classic", name:"Классика" },
+  { id:"corp",    name:"Корпоративный" },
+  { id:"garland", name:"Гирлянда" },
+  { id:"snow",    name:"Снег" },
+  { id:"warm",    name:"Тёплый" }
+];
+const CARD_IDS = CARD_LIST.map(c => c.id);
+const CARD_PREVIEW = { classic:"p-c", corp:"p-k", garland:"p-g", snow:"p-s", warm:"p-w" };
+const DEVICE_KEY = "recross_device";
+const PROFILE_KEY = "recross_profile";
+const WISHES_LOCAL = "recross_wishes_local";
+const PICKED_KEY = "recross_card";
+const API_URL = new URL("api.php", location.href);
+let apiOk = location.protocol !== "file:";
+
+function makeId() {
+  const a = new Uint8Array(12);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+  return "d" + Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+}
+const deviceId = (() => {
+  let d = localStorage.getItem(DEVICE_KEY);
+  if (!d) { d = makeId(); localStorage.setItem(DEVICE_KEY, d); }
+  return d;
+})();
+
+function getProfile() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || null; } catch (e) { return null; }
+}
+function setProfile(p) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
+
+async function apiCall(action, opts) {
+  opts = opts || {};
+  const url = new URL(API_URL);
+  url.searchParams.set("action", action);
+  if (opts.query) Object.keys(opts.query).forEach(k => url.searchParams.set(k, opts.query[k]));
+  const init = opts.body
+    ? { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(opts.body) }
+    : { headers:{ Accept:"application/json" } };
+  const res = await fetch(url, init);
+  let data = null;
+  try { data = await res.json(); } catch (e) { throw new Error("Сервер вернул не JSON"); }
+  if (!data || !data.ok) throw new Error((data && data.error) || "Ошибка сервера");
+  return data;
+}
+
+function node(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function whenText(sec) {
+  const d = new Date((sec || Math.floor(Date.now() / 1000)) * 1000);
+  const sameDay = d.toDateString() === new Date().toDateString();
+  return sameDay
+    ? d.toLocaleTimeString("ru-RU", { hour:"2-digit", minute:"2-digit" })
+    : d.toLocaleDateString("ru-RU", { day:"numeric", month:"short" });
+}
+
+const localWishes = {
+  read() { try { return JSON.parse(localStorage.getItem(WISHES_LOCAL)) || []; } catch (e) { return []; } },
+  add(w) { const l = localWishes.read(); l.unshift(w); localStorage.setItem(WISHES_LOCAL, JSON.stringify(l.slice(0, 60))); }
+};
+
+function wishNode(w) {
+  const kind = CARD_IDS.indexOf(w.card) >= 0 ? w.card : "classic";
+  const art = node("article", "wcard wc-" + kind);
+  art.appendChild(node("span", "wc-cross"));
+  art.appendChild(node("p", "wc-text", w.text));
+  const meta = node("div", "wc-meta");
+  meta.appendChild(node("span", "who", [w.name, w.surname].filter(Boolean).join(" ")));
+  const t = node("time", null, whenText(w.created));
+  if (w.created) { t.dateTime = new Date(w.created * 1000).toISOString(); }
+  meta.appendChild(t);
+  art.appendChild(meta);
+  return art;
+}
+
+function renderFeed(list) {
+  const box = $("feed");
+  box.textContent = "";
+  $("wallCount").textContent = list.length;
+  if (!list.length) {
+    box.appendChild(node("p", "empty", apiOk
+      ? "Пожеланий пока нет. Напишите первым — коллеги увидят."
+      : "Сервер пожеланий недоступен. Пока ваши пожелания видны только в этом браузере."));
+    return;
+  }
+  list.forEach(w => box.appendChild(wishNode(w)));
+}
+
+async function loadFeed() {
+  if (apiOk) {
+    try { renderFeed((await apiCall("wishes")).wishes || []); return; }
+    catch (e) { apiOk = false; }
+  }
+  renderFeed(localWishes.read());
+}
+
+let pickedCard = localStorage.getItem(PICKED_KEY) || "classic";
+function buildPicker() {
+  const box = $("cardPick");
+  box.textContent = "";
+  CARD_LIST.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.title = c.name;
+    b.setAttribute("aria-label", "Открытка: " + c.name);
+    b.setAttribute("aria-pressed", String(c.id === pickedCard));
+    if (c.id === pickedCard) b.classList.add("on");
+    const prev = node("span", "prev " + CARD_PREVIEW[c.id]);
+    prev.setAttribute("aria-hidden", "true");
+    b.appendChild(prev);
+    b.onclick = () => {
+      pickedCard = c.id;
+      localStorage.setItem(PICKED_KEY, c.id);
+      buildPicker();
+    };
+    box.appendChild(b);
+  });
+}
+
+let syncTimer = null;
+function syncProgress() {
+  if (!apiOk) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    const p = getProfile();
+    if (!p || !p.name) return;
+    apiCall("progress", { body: {
+      device: deviceId, name: p.name, surname: p.surname || "",
+      opened: state.opened.length, deeds: state.done.length
+    }}).catch(() => {});
+  }, 1200);
+}
+
+const baseRefresh = refresh;
+refresh = function () {
+  baseRefresh.apply(null, arguments);
+  syncProgress();
+};
+
+function renderLeaders(list) {
+  const box = $("leaders");
+  box.textContent = "";
+  if (!list.length) {
+    box.appendChild(node("li", "empty", "Пока никого нет. Откройте первый шарик — и вы в списке."));
+    return;
+  }
+  list.forEach((r, i) => {
+    const li = document.createElement("li");
+    if (r.me) li.classList.add("me");
+    li.appendChild(node("span", "pos", String(i + 1)));
+    li.appendChild(node("span", "who", [r.name, r.surname].filter(Boolean).join(" ")));
+    const nums = node("span", "nums");
+    nums.appendChild(node("b", null, String(r.opened)));
+    nums.appendChild(document.createTextNode(" / "));
+    nums.appendChild(node("b", null, String(r.deeds)));
+    nums.appendChild(document.createTextNode(" / "));
+    nums.appendChild(node("b", null, String(r.wishes)));
+    nums.appendChild(document.createTextNode(" · "));
+    nums.appendChild(node("b", null, String(r.score)));
+    li.appendChild(nums);
+    box.appendChild(li);
+  });
+}
+
+async function loadLeaders() {
+  const box = $("leaders");
+  if (!apiOk) {
+    box.textContent = "";
+    box.appendChild(node("li", "empty", "Рейтинг станет доступен, когда сервер ответит."));
+    return;
+  }
+  try {
+    renderLeaders((await apiCall("leaders", { query: { device: deviceId } })).leaders || []);
+  } catch (e) {
+    box.textContent = "";
+    box.appendChild(node("li", "empty", "Не удалось загрузить рейтинг. Попробуйте позже."));
+  }
+}
+
+function selectTab(name) {
+  const isWish = name !== "lead";
+  $("tabWish").classList.toggle("on", isWish);
+  $("tabLead").classList.toggle("on", !isWish);
+  $("tabWish").setAttribute("aria-selected", String(isWish));
+  $("tabLead").setAttribute("aria-selected", String(!isWish));
+  $("paneWish").classList.toggle("hidden", !isWish);
+  $("paneLead").classList.toggle("hidden", isWish);
+  if (!isWish) loadLeaders();
+}
+
+function openWall(tab) {
+  $("wall").classList.add("show");
+  $("scrim").classList.add("show");
+  $("wallOpen").setAttribute("aria-expanded", "true");
+  document.body.classList.add("wall-open");
+  if (tab) selectTab(tab);
+  const input = $("wform").querySelector('input[name="name"]');
+  if (input && !input.value) setTimeout(() => input.focus(), 140);
+}
+function closeWall() {
+  $("wall").classList.remove("show");
+  $("scrim").classList.remove("show");
+  $("wallOpen").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("wall-open");
+}
+
+$("wform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const name = form.elements.name.value.trim();
+  const surname = form.elements.surname.value.trim();
+  const text = form.elements.text.value.trim();
+  if (name.length < 2) { toast("Укажите имя"); form.elements.name.focus(); return; }
+  if (surname.length < 2) { toast("Укажите фамилию"); form.elements.surname.focus(); return; }
+  if (text.length < 3) { toast("Напишите пожелание"); form.elements.text.focus(); return; }
+
+  const btn = $("wSend");
+  btn.disabled = true;
+  const wish = { name, surname, text, card: pickedCard, device: deviceId, hp: form.elements.hp.value };
+
+  try {
+    if (apiOk) {
+      try {
+        const r = await apiCall("wish", { body: wish });
+        await loadFeed();
+      } catch (err) {
+        if (String(err.message).indexOf("Слишком много") === 0) throw err;
+        apiOk = false;
+        localWishes.add({ ...wish, id: "l" + Date.now(), created: Math.floor(Date.now() / 1000) });
+        renderFeed(localWishes.read());
+        toast("Сервер недоступен, пожелание сохранено только у вас");
+      }
+    } else {
+      localWishes.add({ ...wish, id: "l" + Date.now(), created: Math.floor(Date.now() / 1000) });
+      renderFeed(localWishes.read());
+      toast("Сохранено только в этом браузере");
+    }
+    setProfile({ name, surname });
+    form.elements.text.value = "";
+    toast("Пожелание опубликовано");
+    syncProgress();
+  } catch (err) {
+    toast(err.message || "Не удалось отправить");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("tabWish").onclick = () => selectTab("wish");
+$("tabLead").onclick = () => selectTab("lead");
+$("wallOpen").onclick = () => openWall("wish");
+$("wallClose").onclick = closeWall;
+$("scrim").onclick = closeWall;
+$("joinBtn").onclick = () => {
+  selectTab("wish");
+  const input = $("wform").querySelector('input[name="name"]');
+  if (input) input.focus();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("wall").classList.contains("show")) closeWall();
+});
+const deedBox = $("cDone");
+if (deedBox) deedBox.addEventListener("change", syncProgress);
+
+buildPicker();
+const savedProfile = getProfile();
+if (savedProfile) {
+  if (savedProfile.name) $("wform").elements.name.value = savedProfile.name;
+  if (savedProfile.surname) $("wform").elements.surname.value = savedProfile.surname;
+}
+loadFeed();
 
 refresh();
 </script>
