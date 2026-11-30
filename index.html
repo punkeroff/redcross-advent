@@ -72,6 +72,23 @@
 
   .overlay { position:fixed; inset:0; background:rgba(40,40,45,.74); display:none; align-items:center; justify-content:center; z-index:20; padding:14px; backdrop-filter:blur(2px); }
   .overlay.show { display:flex; }
+  /* Первый шар: спрашиваем имя, чтобы человек попал в рейтинг */
+  .namegate { position:fixed; inset:0; z-index:40; display:none; align-items:center; justify-content:center; padding:16px;
+    background:rgba(40,40,45,.76); backdrop-filter:blur(2px); }
+  .namegate.show { display:flex; }
+  .namegate .box { width:min(340px,100%); background:#fff; color:var(--ink); border-radius:16px; padding:22px 22px 14px;
+    box-shadow:0 26px 64px rgba(0,0,0,.45); animation:cardIn .2s ease-out; }
+  .namegate .box::before { content:""; display:block; height:4px; margin:-22px -22px 15px; background:var(--red); border-radius:16px 16px 0 0; }
+  .namegate h2 { margin:0 0 6px; font-size:18px; line-height:1.25; }
+  .namegate p { margin:0 0 13px; font-size:13px; line-height:1.45; color:#6c6c74; }
+  .namegate label { display:flex; flex-direction:column; gap:4px; margin:0 0 10px; font-size:10px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:#8b8b93; }
+  .namegate input { font:inherit; font-size:15px; letter-spacing:0; text-transform:none; color:var(--ink);
+    background:#fff; border:1.5px solid rgba(40,40,45,.18); border-radius:9px; padding:9px 11px; width:100%; }
+  .namegate input:focus-visible { outline:2px solid var(--red); outline-offset:1px; }
+  .namegate .go { width:100%; font-weight:700; font-size:15px; padding:10px 14px; margin-top:2px; }
+  .namegate .skip { display:block; width:100%; margin-top:8px; background:none; border:0; box-shadow:none;
+    color:#8b8b93; font:inherit; font-size:12px; text-decoration:underline; cursor:pointer; padding:4px; }
   .card { background:#fff; width:min(520px,100%); max-height:92vh; max-height:92svh; overflow:auto; border-radius:16px; padding:26px 26px 20px;
     border:0; border-top:6px solid var(--red); box-shadow:0 20px 50px rgba(0,0,0,.55); position:relative; animation:pop .25s ease-out; }
   @keyframes pop { from{ transform:scale(.85); opacity:0; } to{ transform:scale(1); opacity:1; } }
@@ -342,6 +359,16 @@
     </div>
   </div>
 </div>
+<div class="namegate" id="nameGate" role="dialog" aria-modal="true" aria-labelledby="ngTitle">
+  <div class="box">
+    <h2 id="ngTitle">Как вас зовут?</h2>
+    <p>Чтобы попасть в рейтинг коллег. Спрашиваем один раз — дальше браузер запомнит.</p>
+    <label>Имя<input type="text" id="ngName" maxlength="40" autocomplete="given-name" placeholder="Анна"></label>
+    <label>Фамилия<input type="text" id="ngSurname" maxlength="40" autocomplete="family-name" placeholder="Иванова"></label>
+    <button class="go" type="button" id="ngGo">Участвовать</button>
+    <button class="skip" type="button" id="ngSkip">Не сейчас</button>
+  </div>
+</div>
 <div class="overlay" id="about">
   <div class="card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <button class="close" id="aboutClose" aria-label="Закрыть">×</button>
@@ -542,6 +569,7 @@ function openDay(d) {
   if (!state.opened.includes(d)) { state.opened.push(d); save(); }
   refresh();
   $("overlay").classList.add("show");
+  if (!hasName()) openNameGate();
 }
 const closeCard = () => $("overlay").classList.remove("show");
 $("close").onclick = closeCard;
@@ -553,7 +581,11 @@ $("aboutBtn").addEventListener("click", openAbout);
 $("aboutClose").addEventListener("click", closeAbout);
 $("aboutOk").addEventListener("click", closeAbout);
 aboutEl.addEventListener("click", e => { if (e.target === aboutEl) closeAbout(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCard(); closeAbout(); } });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("nameGate").classList.contains("show")) { closeNameGate(); return; }
+  closeCard(); closeAbout();
+});
 $("prev").onclick = () => openDay(cur - 1);
 $("next").onclick = () => openDay(cur + 1);
 $("cDone").onchange = e => {
@@ -805,6 +837,43 @@ function syncProgress(retry) {
   });
 });
 
+/* ---- Первый шар: зовём представиться, иначе прогресс некуда записать ---- */
+const SKIP_KEY = "ng_skip";
+function hasName() {
+  const p = getProfile();
+  return !!(p && p.name && p.name.trim().length >= 2);
+}
+function openNameGate() {
+  if (hasName() || sessionStorage.getItem(SKIP_KEY) === "1") return;
+  const p = getProfile();
+  if (p) {
+    if (!$("ngName").value) $("ngName").value = p.name || "";
+    if (!$("ngSurname").value) $("ngSurname").value = p.surname || "";
+  }
+  $("nameGate").classList.add("show");
+  setTimeout(() => { if (!$("ngName").value) $("ngName").focus(); else $("ngSurname").focus(); }, 80);
+}
+function closeNameGate() { $("nameGate").classList.remove("show"); }
+function saveName() {
+  const name = $("ngName").value.trim();
+  const surname = $("ngSurname").value.trim();
+  if (name.length < 2) { toast("Укажите имя"); $("ngName").focus(); return; }
+  if (surname.length < 2) { toast("Укажите фамилию"); $("ngSurname").focus(); return; }
+  setProfile({ name, surname });
+  const f = $("wform").elements;              // не заставляем вводить то же самое в форме пожелания
+  if (f.name && !f.name.value) f.name.value = name;
+  if (f.surname && !f.surname.value) f.surname.value = surname;
+  closeNameGate();
+  toast("Готово, вы в рейтинге");
+  syncProgress(true);
+  if ($("tabLead").classList.contains("on")) loadLeaders();
+}
+$("ngGo").onclick = saveName;
+$("ngSkip").onclick = () => { sessionStorage.setItem(SKIP_KEY, "1"); closeNameGate(); };
+$("ngName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("ngSurname").focus(); } });
+$("ngSurname").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); saveName(); } });
+$("nameGate").addEventListener("click", e => { if (e.target.id === "nameGate") closeNameGate(); });
+
 const baseRefresh = refresh;
 refresh = function () {
   baseRefresh.apply(null, arguments);
@@ -925,6 +994,7 @@ $("wallOpen").onclick = () => openWall("wish");
 $("wallClose").onclick = closeWall;
 $("scrim").onclick = closeWall;
 $("joinBtn").onclick = () => {
+  if (!hasName()) { sessionStorage.removeItem(SKIP_KEY); openNameGate(); return; }
   selectTab("wish");
   const input = $("wform").querySelector('input[name="name"]');
   if (input) input.focus();
